@@ -11,7 +11,7 @@ class Debug {
 		$this->length = $length;
 	}
 	
-	function apply(Debuggable $symbol, array &$visited = null) {
+	function apply(Debuggable $symbol, ?array &$visited = null) {
 		if (!$visited) $visited = array();
 		if (in_array($symbol, $visited, true)) return; else $visited[] = $symbol;
 		

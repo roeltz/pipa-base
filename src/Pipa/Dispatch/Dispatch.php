@@ -27,8 +27,8 @@ class Dispatch implements HasComparableState {
 							Router $router,
 							Request $request,
 							Response $response,
-							View $view = null,
-							Session $session = null
+							?View $view = null,
+							?Session $session = null
 						) {
 		$this->context = $context;
 		$this->router = $router;
@@ -92,7 +92,7 @@ class Dispatch implements HasComparableState {
 		}
 	}
 
-	function sub($action, array $data = null) {
+	function sub($action, ?array $data = null) {
 		$request = clone $this->request;
 		$request->data = $data;
 

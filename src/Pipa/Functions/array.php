@@ -30,7 +30,7 @@ function array_to_camel_case_keys(array $array) {
 	return $array2;
 }
 
-function array_walk_recursive_path(array $array, $callback, $leavesOnly = false, array &$stack = null) {
+function array_walk_recursive_path(array $array, $callback, $leavesOnly = false, ?array &$stack = null) {
 	if (!$stack) $stack = array();
 	foreach($array as $k=>&$v) {
 		$stack[] = $k;

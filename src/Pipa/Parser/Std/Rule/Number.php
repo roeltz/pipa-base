@@ -14,6 +14,6 @@ class Number extends ProductionRule {
 	}
 	
 	function toNode(SymbolMatch $match) {
-		return (double) $match->value['number']->value;
+		return (float) $match->value['number']->value;
 	}
 }

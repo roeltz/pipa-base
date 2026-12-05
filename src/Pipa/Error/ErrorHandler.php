@@ -18,6 +18,7 @@ abstract class ErrorHandler {
 	}
 
 	static function displayForContext($context, ErrorInfo $info) {
+		if ($context === null) $context = '';
 		if (isset(self::$displays[$context])) {
 			foreach(self::$displays[$context] as $display) {
 				$display->display($info);

@@ -107,7 +107,7 @@ class Action implements HasComparableState {
 
 	function getReflector() {
 		if ($this->hasValidCallable($name)) {
-			if ($name == 'Closure::__invoke') {
+			if ($this->callable instanceof \Closure) {
 				return new ReflectionFunction($this->callable);
 			} elseif (preg_match(self::METHOD_PATTERN, $name, $m)) {
 				return new ReflectionMethod($m[1], $m[2]);

@@ -15,7 +15,7 @@ class ExpressionRouter implements Router {
 		self::$expressions[$context][] = $expression;
 	}
 
-	function __construct(array $routes = null) {
+	function __construct(?array $routes = null) {
 		if ($routes) {
 			foreach($routes as $expression=>$callable) {
 				$this->add($expression, $callable);
@@ -23,7 +23,7 @@ class ExpressionRouter implements Router {
 		}
 	}
 
-	function add($expression, $callable, array $data = null) {
+	function add($expression, $callable, ?array $data = null) {
 		$this->routes[$expression] = $callable;
 		$this->data[$expression] = $data;
 		return $this;

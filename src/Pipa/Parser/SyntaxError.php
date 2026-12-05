@@ -10,7 +10,7 @@ class SyntaxError extends Exception {
 	private $string;
 	private $rule;
 		
-	function __construct($string, $offset, Rule $rule = null) {
+	function __construct($string, $offset, ?Rule $rule = null) {
 		$this->string = $string;
 		$this->offset = $offset;
 		$this->rule = $rule;

@@ -13,7 +13,7 @@ class ViewSelector implements View {
 		self::$expressions[] = $expression;
 	}
 
-	function __construct(array $rules = null) {
+	function __construct(?array $rules = null) {
 		if ($rules) {
 			foreach($rules as $rule=>$class) {
 				$this->add($rule, $class);
